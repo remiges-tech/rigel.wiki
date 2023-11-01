@@ -60,3 +60,5 @@ Takes a schema name, version number, and parameter name and gets the value of on
 ### `config_getall()`
 
 Takes a schema name and version number, and gets all the parameters and their values in the exact JSON format needed for a `config_setall()` call.
+
+[[Design notes]]
