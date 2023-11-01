@@ -1,5 +1,7 @@
 # Notes
 
+## Schema
+
 Rigel will have no way to edit schema interactively. Schema will be statically loaded into Rigel using a `schema_load()` web service call, with a schema name as parameter. (One Rigel service can have many schema.) Typically, the precise schema needed by an application will be an attribute of the application itself. New releases of an application can require new schema. Schema can have an integer version number, specified by the developer.
 
 Typically, the developer who modifies the source code of the application will also manually maintain the schema as a JSON file using a text editor. He will edit and increment the version number of the schema every time he edits it. He will also set a name for the schema. Rigel will provide a Linux command-line tool which will take a schema file, make the `schema_load()` call, and load the schema into the Rigel service. The service will see if an earlier schema of the same name and same version exists. If it does, it will replace the old schema with the new one, and discard all config key-value pairs associated with that version of that schema.
@@ -11,13 +13,29 @@ Internally, the Rigel service will use the `etcd` store to store each schema, an
 
 Rigel will maintain multiple versions of a schema simultaneously. There is absolutely no similarity in the content of two versions of a schema -- they can be totally disjoint sets of parameters. The facility of version is just to allow the clients of Rigel to get their config settings from a specific version of their schema.
 
-If the Rigel service is restarted, it will look for and load all the schema keys as needed. It will also look for and load all config parameters from the `etcd` store. Keys for config parameters will be of the form `/remiges/rigel/conf/corebanking/29/NEWACCT_MAXDAYS` where
+If the Rigel service is restarted, it will look for and load all the schema keys as needed. It will also look for and load all config parameters from the `etcd` store.
+
+## Config key-value pairs
+
+### Keys
+
+Keys for config parameters will be of the form `/remiges/rigel/conf/corebanking/29/NEWACCT_MAXDAYS` where
 * `conf` is the reserved prefix which indicates that whatever follows is a config parameter
 * `corebanking` indicates the schema name
 * `29` is the version number of the schema with which this parameter is associated
 * `NEWACCT_MAXDAYS` is the name of the parameter.
 
-The value will be 30 or 5 or some such maximum number of days for new accounts.
+### Values
+
+Each value will be a JSON block of the following structure
+``` json
+{
+    "val": 35,
+    "ver": 6,
+    "when": "13-05-2023T10:29:34Z",
+}
+```
+The system will receive, say, a `config_set()` request which will only specify the data to be put in the `"val"` attribute. The system will increment the previous version and set the `"ver"` to the next value, and will set `"when"` from the current system time.
 
 ## Web service calls
 
