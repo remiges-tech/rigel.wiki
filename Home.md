@@ -2,7 +2,7 @@
 
 ## Schema
 
-Rigel will have no way to edit schema interactively. Schema will be statically loaded into Rigel using a `schema_load()` web service call, with a schema name as parameter. (One Rigel service can have many schema.) Typically, the precise schema needed by an application will be an attribute of the application itself. New releases of an application can require new schema. Schema can have an integer version number, specified by the developer.
+Schema will be statically loaded into Rigel using a `schema_load()` web service call, with a schema name and integer version number as parameters. (One Rigel service can have many schema.) Typically, the precise schema needed by an application will be an attribute of the application itself. New releases of an application can require new schema. By "new schema" we mean the same schema name, typically, but a different version number. Schema will have an integer version number, specified by the developer of the application.
 
 Typically, the developer who modifies the source code of the application will also manually maintain the schema as a JSON file using a text editor. He will edit and increment the version number of the schema every time he edits it. He will also set a name for the schema. Rigel will provide a Linux command-line tool which will take a schema file, make the `schema_load()` call, and load the schema into the Rigel service. The service will see if an earlier schema of the same name and same version exists. If it does, it will replace the old schema with the new one, and discard all config key-value pairs associated with that version of that schema.
 
