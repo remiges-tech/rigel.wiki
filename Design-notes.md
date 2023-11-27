@@ -15,6 +15,35 @@ Rigel will maintain multiple versions of a schema simultaneously. There is absol
 
 If the Rigel service is restarted, it will look for and load all the schema keys as needed. It will also look for and load all config parameters from the `etcd` store.
 
+### Schema object
+
+Example: 
+
+```
+{
+  "name": "webServer",
+  "version": 1,
+  "fields": [
+    {"name": "host", "type": "string"},
+    {"name": "port", "type": "int"},
+    {"name": "logLevel", "type": "string"},
+    {"name": "maxConnections", "type": "int"},
+    {"name": "enableHttps", "type": "bool"},
+    {"name": "sslCertPath", "type": "string"}
+  ],
+  "description": "Configuration for a web server application"
+}
+```
+
+* `name`: A string identifier for the schema. It uniquely names the schema, such as "webServer" in the given example.
+
+* `version`: An integer representing the version of the schema. 
+
+* `fields`: An array of `field` objects. Each Field represents a specific configuration parameter, defined by its name and type. For example, a web server schema might include fields for host, port, logLevel, etc. The type of these fields can vary, including data types like string, int, bool, etc. Currently, only these three are supported.
+
+* `description`: A string providing a brief explanation of what the schema is for. This is useful for documentation and clarity purposes, helping developers and users understand the purpose and context of the schema.
+
+
 ## Config key-value pairs
 
 ### Keys
