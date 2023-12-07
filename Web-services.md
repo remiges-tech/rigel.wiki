@@ -26,16 +26,18 @@ No request body required.
     "name": "smtpInput",
     "version": 3,
     "description": "Schema for SMTP input configuration.",
-    "fields": {
-        "maxEmailSize": {
+    "fields": [
+        {
+            "name": "maxEmailSize",
             "type": "integer",
-            "description": "Maximum allowed size of an email in bytes.",
+            "description": "Maximum allowed size of an email in bytes."
         },
-        "serverName": {
+        {
+            "name": "serverName",
             "type": "string",
-            "description": "Identifier for the SMTP server.",
-        },
-    }
+            "description": "Identifier for the SMTP server."
+        }
+    ]
 }
 ```
 
