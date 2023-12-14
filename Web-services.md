@@ -85,7 +85,7 @@ Sets multiple configuration values based on a given schema and version. It allow
 
 ## Response
 
-`200 OK`
+The response will be an empty response in the standard response format. 
 
 
 ## Errors
