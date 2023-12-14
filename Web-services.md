@@ -115,10 +115,16 @@ GET /config/getall?schemaName=smtpSchema&schemaVersion=1&configName=smtpInputInd
     "schemaName": "smtpInput",
     "schemaVersion": 1,
     "configId": "smtpInputIndia",
-    "values": {
-        "maxEmailSize": 10,
-        "serverName": "smtp.in.emails.services",
-    }
+    "values": [
+        {
+            "field": "maxEmailSize",
+            "value": 10
+        },
+        {
+            "field": "serverName",
+            "value": "smtp.in.emails.services"
+        }
+    ]
 }
 ```
 
