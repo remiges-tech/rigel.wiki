@@ -65,10 +65,16 @@ Sets multiple configuration values based on a given schema and version. It allow
     "schemaVersion": 3,
     "configName": "smtpInput-india",
     "description": "Config for SMTP input server located in India",
-    "values": {
-        "maxEmailSize": 10,
-        "serverName": "smtp.in.emails.services",
-    }
+    "values": [
+        {
+            "field": "maxEmailSize",
+            "value": 10
+        },
+        {
+            "field": "serverName",
+            "value": "smtp.in.emails.services"
+        }
+    ]
 }
 ```
 
