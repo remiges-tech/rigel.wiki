@@ -6,10 +6,7 @@ Schema will be statically loaded into Rigel using a `schema_load()` web service 
 
 Typically, the developer who modifies the source code of the application will also manually maintain the schema as a JSON file using a text editor. He will edit and increment the version number of the schema every time he edits it. He will also set a name for the schema. Rigel will provide a Linux command-line tool which will take a schema file, make the `schema_load()` call, and load the schema into the Rigel service. The service will see if an earlier schema of the same name and same version exists. If it does, it will replace the old schema with the new one, and discard all config key-value pairs associated with that version of that schema.
 
-Internally, the Rigel service will use the `etcd` store to store each schema, and to store each config parameter. Each schema will be the value of a single key in the `etcd` store -- five schemas on a Rigel service will mean five (possibly long) JSON blocks attached to five keys. The keys will be of the form `/remiges/rigel/schema/corebanking/29` where
-* `schema` is the prefix for all schema keys,
-* `corebanking` is the name of the schema,
-* `29` is the version of this schema.
+Internally, the `etcd` store is used for storing each schema and config parameter. The key for each schema in the `etcd` store reflects the hierarchy, in the format `/remiges/rigel/schema/AppName/ModuleName/VersionNumber`. A schema represents a combination of `app`, `module`, and `version`. There is no distinct entity named 'schema' in the data model -- the schema is implicitly defined by this tuple.
 
 Rigel will maintain multiple versions of a schema simultaneously. There is absolutely no similarity in the content of two versions of a schema -- they can be totally disjoint sets of parameters. The facility of version is just to allow the clients of Rigel to get their config settings from a specific version of their schema.
 
