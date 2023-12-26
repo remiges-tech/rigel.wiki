@@ -136,6 +136,56 @@ The response will be an empty response in the standard response format.
 - `INVALID_PARAMETER_NAME`: One or more parameter names do not match the schema. `vals` will contain the name of the invalid parameter
 - `INVALID_VALUE`: One or more values do not match the type defined in the schema. `vals` will contain the name of the failed param and value. 
 
+# /configlist
+
+This web service provides a list of all configurations across all applications, modules, and versions in the system. 
+
+## Request
+
+```
+GET /configlist
+```
+
+There are no query parameters for this request, making it a straightforward GET call to retrieve the list of all named configurations.
+
+## Processing
+
+Upon receiving a `GET` request to this endpoint, the Rigel service performs the following steps:
+
+- Retrieve Configurations
+   - Fetches all named configurations from the `etcd` store.
+   - The keys are expected to be structured as `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig]`.
+
+- Compile Configurations
+   - Assembles a comprehensive list of all named configurations, including their respective app, module, and version details.
+
+
+## Response
+
+```json
+{
+    "configurations": [
+        {
+            "appName": "FinanceApp",
+            "moduleName": "PaymentGateway",
+            "versionNumber": 2,
+            "configName": "ProdConfig"
+        },
+        {
+            "appName": "SocialApp",
+            "moduleName": "UserProfile",
+            "versionNumber": 1,
+            "configName": "TestConfig"
+        },
+    ]
+}
+```
+
+## Errors
+
+There are no data errors. 
+
+
 # /config/getall
 
 Retrieves all configuration parameters for a given schema and configuration instance.
