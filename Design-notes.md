@@ -18,27 +18,28 @@ Example:
 
 ```
 {
-  "name": "webServer",
-  "version": 1,
+  "app": "FinanceApp",
+  "module": "PaymentGateway",
+  "version": 2,
   "fields": [
-    {"name": "host", "type": "string"},
-    {"name": "port", "type": "int"},
-    {"name": "logLevel", "type": "string"},
-    {"name": "maxConnections", "type": "int"},
-    {"name": "enableHttps", "type": "bool"},
-    {"name": "sslCertPath", "type": "string"}
+    {"name": "transactionTimeout", "type": "int"},
+    {"name": "defaultCurrency", "type": "string"},
   ],
-  "description": "Configuration for a web server application"
+  "description": "Configuration for the Payment Gateway module of FinanceApp"
 }
+
 ```
+* `app`: A top-level identifier for an application. Each app can contain multiple modules.
 
-* `name`: A string identifier for the schema. It uniquely names the schema, such as "webServer" in the given example.
+* `module`: A subdivision within an app, representing a specific functional unit or component of the application.
 
-* `version`: An integer representing the version of the schema. 
+* `version`: Each module within an app will have its versioning, to track changes and updates specific to the schema (app+module combination). It is an integer.
 
 * `fields`: An array of `field` objects. Each Field represents a specific configuration parameter, defined by its name and type. For example, a web server schema might include fields for host, port, logLevel, etc. The type of these fields can vary, including data types like string, int, bool, etc. Currently, only these three are supported.
 
 * `description`: A string providing a brief explanation of what the schema is for. This is useful for documentation and clarity purposes, helping developers and users understand the purpose and context of the schema.
+
+
 
 
 ## Config key-value pairs
