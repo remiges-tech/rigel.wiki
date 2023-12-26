@@ -148,29 +148,49 @@ GET /config/getall
 ```
 
 **Query Parameters:**
-- `schemaName`: The name of the schema.
-- `schemaVersion`: The version number of the schema.
-- `configId`: The unique identifier of the configuration instance.
+- `appName`: The name of the application.
+- `moduleName`: The name of the module within the application.
+- `versionNumber`: The version number of the module.
+- `configName`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
 
 
 ```
-GET /config/getall?schemaName=smtpSchema&schemaVersion=1&configName=smtpInputIndia
+GET /config/getall?appName=FinanceApp&moduleName=PaymentGateway&versionNumber=2&configName=ProdConfig
 ```
+
+## Processing
+
+Upon receiving a GET request to this endpoint, the Rigel service performs the following steps:
+
+- Validate that all required query parameters (appName, moduleName, versionNumber, namedConfig) are provided and correctly formatted.
+Existence Check:
+
+- Check if the specified application, module, and version exist in the system.
+Verify that the configuration (e.g., ProdConfig) exists for the given app-module-version tuple.
+Data Retrieval:
+
+- Retrieve the configuration data from the etcd store, using a key structured as /remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig].
+
+- Format the retrieved data into a structured JSON response, listing each configuration field and its value.
+Error Handling:
+
+If any of the checks or retrieval steps fail, return an appropriate error code and message (e.g., APP_NOT_FOUND, MODULE_NOT_FOUND).
 
 ## Response
 ```json
 {
-    "schemaName": "smtpInput",
-    "schemaVersion": 1,
-    "configId": "smtpInputIndia",
+    "appName": "FinanceApp",
+    "moduleName": "PaymentGateway",
+    "versionNumber": 2,
+    "configName": "ProdConfig",
     "values": [
         {
-            "field": "maxEmailSize",
-            "value": 10
+            "field": "transactionTimeout",
+            "value": 30
         },
         {
-            "field": "serverName",
-            "value": "smtp.in.emails.services"
+            "field": "defaultCurrency",
+            "value": "USD"
         }
     ]
 }
@@ -178,6 +198,7 @@ GET /config/getall?schemaName=smtpSchema&schemaVersion=1&configName=smtpInputInd
 
 ## Errors
 
-- `SCHEMA_NOT_FOUND`: The specified schema does not exist.
-- `VERSION_NOT_FOUND`: The specified schema version does not exist.
+- `APP_NOT_FOUND`: The specified application does not exist.
+- `MODULE_NOT_FOUND`: The specified module does not exist within the application.
+- `VERSION_NOT_FOUND`: The specified version of the module does not exist.
 - `CONFIG_NOT_FOUND`: The specified configuration instance does not exist.
