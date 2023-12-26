@@ -44,58 +44,54 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 ```
 If there are no schemas present an empty array will be sent. 
 
-# /schema get
+# /schemadetails
 
-The `schema_get` call retrieves a specific version of a schema. It returns the complete schema definition in JSON format. 
+The `/schemadetails` web service call is designed to retrieve detailed information about a specific schema within the Rigel service. This call provides the structure and attributes of the schema for a given app, module, and version.
 
 ## Request
 
-**Endpoint:**
+1. **App Name (required):** The name of the application.
+2. **Module Name (required):** The name of the module within the application.
+3. **Version Number (required):** The version number of the module.
 
-`GET /schema`
+The request would typically be structured as a query string attached to the endpoint URL.
 
-**Example**: 
+### Example Request URL
+```
+GET /api/v1/schemadetails?app=FinanceApp&module=PaymentGateway&version=2
+```
 
-`/schema?name=smtpInput&version=3`
+## Processing
 
-**URL Parameters:**
+Upon receiving a request, the Rigel service:
 
-- `schemaName` (string): The name of the schema to be retrieved.
-- `version` (integer): The version number of the schema.
-
-No request body required.
+1. **Validates Parameters:** Checks if the provided app, module, and version parameters are valid and not empty.
+    
+2. **Fetches Schema Details:** Retrieves the schema details for the specified app, module, and version from the `etcd` store.
+    
+3. **Formats the Response:** Organizes the fetched schema data into the response structure and sends it back to the client.
 
 ## Response
 
-```json
-{
-    "name": "smtpInput",
-    "version": 3,
-    "description": "Schema for SMTP input configuration.",
-    "fields": [
-        {
-            "name": "maxEmailSize",
-            "type": "integer",
-            "description": "Maximum allowed size of an email in bytes."
-        },
-        {
-            "name": "serverName",
-            "type": "string",
-            "description": "Identifier for the SMTP server."
-        }
-    ]
-}
-```
+The response will be a JSON object representing the schema's structure, including field definitions and metadata such as a description or creation/update timestamps.
 
-- `name`: string, required. The unique name for the schema. 
-- `version`: integer, required. The version number of the schema. 
-- `description`: string, optional. A brief explanation for the schema. 
-- `fields`: object, required. Field definitions. 
-	- `fields.fieldName`: object, required. One field in the schema. 
-		- `fields.fieldName.type`: string, required. The data type of the field. One of string, integer, float, bool. 
-		- `fields.fieldName.description`: string, required. A brief explanation for the field. 
+```
+{
+  "app": "FinanceApp",
+  "module": "PaymentGateway",
+  "version": 2,
+  "fields": [
+    {"name": "transactionTimeout", "type": "int"},
+    {"name": "currencyType", "type": "string"},
+  ],
+  "description": "Configuration schema for version 2 of the PaymentGateway module in FinanceApp."
+}
+
+```
 ## Errors
-- **SCHEMA_NOT_FOUND**: The specified schema version does not exist.
+
+- `SCHEMA_NOT_FOUND`: The specified schema does not exist.
+
 
 # /config/setall
 
