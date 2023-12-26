@@ -21,7 +21,7 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 
 ## Response
 
-```
+```json
 {
   "schemas": [
     {
@@ -75,7 +75,7 @@ Upon receiving a request, the Rigel service:
 
 The response will be a JSON object representing the schema's structure, including field definitions and metadata such as a description or creation/update timestamps.
 
-```
+```json
 {
   "app": "FinanceApp",
   "module": "PaymentGateway",
@@ -101,7 +101,7 @@ Sets multiple configuration values based on a given schema and version. It allow
 
 `POST /config/setall`
 
-```
+```json
 {
     "schemaName": "smtpInput",
     "schemaVersion": 3,
