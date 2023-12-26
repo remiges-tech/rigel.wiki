@@ -1,3 +1,49 @@
+# /schemelist
+
+This web service provides a list of all schemas i.e. combinations of applications, modules, and versions.
+## Request
+
+This is a simple GET request.
+
+No request parameters are needed for this call, as it is designed to fetch a comprehensive list of all schemas without any specific filtering.
+
+## Processing
+
+Upon receiving a `GET` request to this endpoint, the Rigel service performs the following steps:
+
+1. **Query the `etcd` Store:** The service queries the `etcd` store to retrieve all keys that match the schema pattern (e.g., `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/schemas`).
+    
+2. **Extract Schema Information:** From each key, the service extracts the app name, module name, and version number, compiling this information into a structured format.
+    
+3. **Create Response Array:** The extracted schema details are assembled into an array. Each element in the array represents a unique combination of app, module, and version.
+    
+4. **Format and Send Response:** The array is wrapped in a JSON object and sent back as the response to the request.
+
+## Response
+
+```
+{
+  "schemas": [
+    {
+      "app": "FinanceApp",
+      "module": "PaymentGateway",
+      "version": 2
+    },
+    {
+      "app": "FinanceApp",
+      "module": "AccountingModule",
+      "version": 3
+    },
+    {
+      "app": "SocialApp",
+      "module": "UserProfile",
+      "version": 1
+    }
+  ]
+}
+```
+If there are no schemas present an empty array will be sent. 
+
 # /schema get
 
 The `schema_get` call retrieves a specific version of a schema. It returns the complete schema definition in JSON format. 
