@@ -40,17 +40,26 @@ Example:
 * `description`: A string providing a brief explanation of what the schema is for. This is useful for documentation and clarity purposes, helping developers and users understand the purpose and context of the schema.
 
 
+# Config
 
+The concept of a named config within the context of app-module-version hierarchy can have various practical applications. For example,
+
+- Deployment environments like dev, uat, prod
+- Region specific config for compliance, language, etc like europe, asia 
+- Feature flags or A/B testing related different configs used by different instances of an app
+- Client specific config for multi-tenant apps
+- Device specific config like desktop, server, rpi, etc. 
 
 ## Config key-value pairs
 
 ### Keys
 
-Keys for config parameters will be of the form `/remiges/rigel/conf/corebanking/29/NEWACCT_MAXDAYS` where
-* `conf` is the reserved prefix which indicates that whatever follows is a config parameter
-* `corebanking` indicates the schema name
-* `29` is the version number of the schema with which this parameter is associated
-* `NEWACCT_MAXDAYS` is the name of the parameter.
+Keys for config parameters will be of the form `/remiges/rigel/conf/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig]/[ParameterName]` For example,  `/remiges/rigel/conf/FinanceApp/PaymentGateway/2/Prod/TRANSACTION_TIMEOUT`  where
+- `FinanceApp` is the name of the app.
+- `PaymentGateway` is the name of the module within the app.
+- `2` is the version number of the Payment Gateway module.
+- `Prod` is the named config, representing the production environment settings.
+- `TRANSACTION_TIMEOUT` is the name of the configuration parameter.
 
 ### Values
 
