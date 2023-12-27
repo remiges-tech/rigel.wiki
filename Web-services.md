@@ -165,13 +165,15 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
             "appName": "FinanceApp",
             "moduleName": "PaymentGateway",
             "versionNumber": 2,
-            "configName": "ProdConfig"
+            "configName": "ProdConfig",
+            "description": "Configuration for production environment for version 2 of the PaymentGateway module in FinanceApp.",
         },
         {
             "appName": "SocialApp",
             "moduleName": "UserProfile",
             "versionNumber": 1,
-            "configName": "TestConfig"
+            "configName": "TestConfig",
+            "description": "Configuration for test environment for version 1 of the UserProfile module in SocialApp.",
         },
     ]
 }
@@ -229,6 +231,7 @@ If any of the checks or retrieval steps fail, return an appropriate error code a
     "moduleName": "PaymentGateway",
     "versionNumber": 2,
     "configName": "ProdConfig",
+    "description": "Configuration for prod config for version 2 of the PaymentGateway module in FinanceApp.",
     "values": [
         {
             "name": "transactionTimeout",
