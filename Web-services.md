@@ -134,15 +134,20 @@ The response will be an empty response in the standard response format.
 
 # /configlist
 
-This web service provides a list of all configurations across all applications, modules, and versions in the system. 
+This web service provides a list of all configurations for a schema (app, module and version combination). 
 
 ## Request
 
 ```
 GET /configlist
 ```
+This web service will expect appName, moduleName and versionNumber in the query string. All the fields are mandatory. 
 
-There are no query parameters for this request, making it a straightforward GET call to retrieve the list of all named configurations.
+Example:
+
+```
+GET /configlist?appName=FinanceApp&moduleName=PaymentGateway&versionNumber=2
+```
 
 ## Processing
 
@@ -150,11 +155,7 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 
 - Retrieve Configurations
    - Fetches all named configurations from the `etcd` store.
-   - The keys are expected to be structured as `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig]`.
-
-- Compile Configurations
-   - Assembles a comprehensive list of all named configurations, including their respective app, module, and version details.
-
+   - The keys are expected to be structured as `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[ConfigName]`
 
 ## Response
 
@@ -169,11 +170,11 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
             "description": "Configuration for production environment for version 2 of the PaymentGateway module in FinanceApp.",
         },
         {
-            "appName": "SocialApp",
-            "moduleName": "UserProfile",
-            "versionNumber": 1,
+            "appName": "FinanceApp",
+            "moduleName": "PaymentGateway",
+            "versionNumber": 2,
             "configName": "TestConfig",
-            "description": "Configuration for test environment for version 1 of the UserProfile module in SocialApp.",
+            "description": "Configuration for test environment for version 1 of the FinanceApp module in TestConfig.",
         },
     ]
 }
@@ -181,8 +182,9 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 
 ## Errors
 
-There are no data errors. 
-
+- `APP_NOT_FOUND`: The specified application does not exist.
+- `MODULE_NOT_FOUND`: The specified module does not exist within the application.
+- `VERSION_NOT_FOUND`: The specified version of the module does not exist.
 
 # /configget
 
@@ -217,7 +219,7 @@ Existence Check:
 Verify that the configuration (e.g., ProdConfig) exists for the given app-module-version tuple.
 Data Retrieval:
 
-- Retrieve the configuration data from the etcd store, using a key structured as `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig]`.
+- Retrieve the configuration data from the etcd store, using a key structured as `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[ConfigName]`.
 
 - Format the retrieved data into a structured JSON response, listing each configuration field and its value.
 Error Handling:
