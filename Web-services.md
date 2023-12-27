@@ -95,7 +95,7 @@ The response will be a JSON object representing the schema's structure, includin
 
 # /configupdate
 
-Sets multiple configuration values based on a given schema and version. It allows for different configuration instances (`configName`) for a specific schema (`schemaName` and `schemaVersion`).
+Sets multiple configuration values based on a given schema and version. It allows for different configuration instances (`configName`) for a specific schema (`appName` and `moduleName` combination).
 
 ## Request
 
@@ -103,26 +103,22 @@ Sets multiple configuration values based on a given schema and version. It allow
 
 ```json
 {
-    "schemaName": "smtpInput",
-    "schemaVersion": 3,
-    "configName": "smtpInput-india",
-    "description": "Config for SMTP input server located in India",
+    "appName": "FinanceApp",
+    "moduleName": "PaymentGateway",
+    "versionNumber": 2,
+    "configName": "ProdConfig",
+    "description": "Configuration schema for version 2 of the PaymentGateway module in FinanceApp.",
     "values": [
-        {
-            "field": "maxEmailSize",
-            "value": 10
-        },
-        {
-            "field": "serverName",
-            "value": "smtp.in.emails.services"
-        }
+      {"name": "transactionTimeout", "value": 5},
+      {"name": "currencyType", "value": "USD"},
     ]
 }
 ```
 
-- `schemaName`: string, required. Name of the schema for which this config is created. 
-- `schemaVersion`: integer, required. Version number of the schema. 
-- `configName`: string, required. Unique name of the config. 
+- `appName`: The name of the application.
+- `moduleName`: The name of the module within the application.
+- `versionNumber`: The version number of the schema.
+- `configName`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
 - `values`: object, required. Key-value pairs of configuration parameters and their values. These parameters must be present in the schema and the value type must match as per the schema specification. 
 
 ## Response
@@ -200,7 +196,7 @@ GET /configget
 **Query Parameters:**
 - `appName`: The name of the application.
 - `moduleName`: The name of the module within the application.
-- `versionNumber`: The version number of the module.
+- `versionNumber`: The version number of the schema.
 - `configName`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
 
 
@@ -235,11 +231,11 @@ If any of the checks or retrieval steps fail, return an appropriate error code a
     "configName": "ProdConfig",
     "values": [
         {
-            "field": "transactionTimeout",
+            "name": "transactionTimeout",
             "value": 30
         },
         {
-            "field": "defaultCurrency",
+            "name": "defaultCurrency",
             "value": "USD"
         }
     ]
