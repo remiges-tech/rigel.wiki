@@ -44,9 +44,9 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 ```
 If there are no schemas present an empty array will be sent. 
 
-# /schemadetails
+# /schemadget
 
-The `/schemadetails` web service call is designed to retrieve detailed information about a specific schema within the Rigel service. This call provides the structure and attributes of the schema for a given app, module, and version.
+The `/schemaget` web service call is designed to retrieve detailed information about a specific schema within the Rigel service. This call provides the structure and attributes of the schema for a given app, module, and version.
 
 ## Request
 
@@ -58,7 +58,7 @@ The request would typically be structured as a query string attached to the endp
 
 ### Example Request URL
 ```
-GET /api/v1/schemadetails?app=FinanceApp&module=PaymentGateway&version=2
+GET /api/v1/schemaget?app=FinanceApp&module=PaymentGateway&version=2
 ```
 
 ## Processing
@@ -93,13 +93,13 @@ The response will be a JSON object representing the schema's structure, includin
 - `SCHEMA_NOT_FOUND`: The specified schema does not exist.
 
 
-# /config/setall
+# /configupdate
 
 Sets multiple configuration values based on a given schema and version. It allows for different configuration instances (`configName`) for a specific schema (`schemaName` and `schemaVersion`).
 
 ## Request
 
-`POST /config/setall`
+`POST /configupdate`
 
 ```json
 {
@@ -186,7 +186,7 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 There are no data errors. 
 
 
-# /config/getall
+# /configget
 
 Retrieves all configuration parameters for a given schema and configuration instance.
 
@@ -194,7 +194,7 @@ Retrieves all configuration parameters for a given schema and configuration inst
 
 **Endpoint:**
 ```
-GET /config/getall
+GET /configget
 ```
 
 **Query Parameters:**
@@ -205,7 +205,7 @@ GET /config/getall
 
 
 ```
-GET /config/getall?appName=FinanceApp&moduleName=PaymentGateway&versionNumber=2&configName=ProdConfig
+GET /configget?appName=FinanceApp&moduleName=PaymentGateway&versionNumber=2&configName=ProdConfig
 ```
 
 ## Processing
