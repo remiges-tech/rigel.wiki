@@ -219,7 +219,7 @@ Existence Check:
 Verify that the configuration (e.g., ProdConfig) exists for the given app-module-version tuple.
 Data Retrieval:
 
-- Retrieve the configuration data from the etcd store, using a key structured as /remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig].
+- Retrieve the configuration data from the etcd store, using a key structured as `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig]`.
 
 - Format the retrieved data into a structured JSON response, listing each configuration field and its value.
 Error Handling:
