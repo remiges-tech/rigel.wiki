@@ -1,4 +1,4 @@
-# /schemelist
+# /schemalist
 
 This web service provides a list of all schemas i.e. combinations of applications, modules, and versions.
 ## Request
