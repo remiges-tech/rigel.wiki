@@ -54,7 +54,7 @@ The concept of a named config within the context of app-module-version hierarchy
 
 ### Keys
 
-Keys for config parameters will be of the form `/remiges/rigel/conf/[AppName]/[ModuleName]/[VersionNumber]/[NamedConfig]/[ParameterName]` For example,  `/remiges/rigel/conf/FinanceApp/PaymentGateway/2/Prod/TRANSACTION_TIMEOUT`  where
+Keys for config parameters will be of the form `/remiges/rigel/[AppName]/[ModuleName]/[VersionNumber]/config/[NamedConfig]/[ParameterName]` For example,  `/remiges/rigel/FinanceApp/PaymentGateway/2/config/Prod/TRANSACTION_TIMEOUT`  where
 - `FinanceApp` is the name of the app.
 - `PaymentGateway` is the name of the module within the app.
 - `2` is the version number of the Payment Gateway module.
