@@ -27,17 +27,17 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
     {
       "app": "FinanceApp",
       "module": "PaymentGateway",
-      "version": 2
+      "ver": 2
     },
     {
       "app": "FinanceApp",
       "module": "AccountingModule",
-      "version": 3
+      "ver": 3
     },
     {
       "app": "SocialApp",
       "module": "UserProfile",
-      "version": 1
+      "ver": 1
     }
   ]
 }
@@ -50,15 +50,15 @@ The `/schemaget` web service call is designed to retrieve detailed information a
 
 ## Request
 
-1. **App Name (required):** The name of the application.
-2. **Module Name (required):** The name of the module within the application.
-3. **Version Number (required):** The version number of the module.
+1. **App (required):** The name of the application.
+2. **Module (required):** The name of the module within the application.
+3. **Ver (required):** The version number of the module.
 
 The request would typically be structured as a query string attached to the endpoint URL.
 
 ### Example Request URL
 ```
-GET /api/v1/schemaget?app=FinanceApp&module=PaymentGateway&version=2
+GET /api/v1/schemaget?app=FinanceApp&module=PaymentGateway&ver=2
 ```
 
 ## Processing
@@ -79,7 +79,7 @@ The response will be a JSON object representing the schema's structure, includin
 {
   "app": "FinanceApp",
   "module": "PaymentGateway",
-  "version": 2,
+  "ver": 2,
   "fields": [
     {"name": "transactionTimeout", "type": "int"},
     {"name": "currencyType", "type": "string"},
@@ -103,10 +103,10 @@ Sets multiple configuration values based on a given schema and version. It allow
 
 ```json
 {
-    "appName": "FinanceApp",
-    "moduleName": "PaymentGateway",
-    "versionNumber": 2,
-    "configName": "ProdConfig",
+    "appN": "FinanceApp",
+    "module": "PaymentGateway",
+    "ver": 2,
+    "config": "ProdConfig",
     "description": "Configuration schema for version 2 of the PaymentGateway module in FinanceApp.",
     "values": [
       {"name": "transactionTimeout", "value": 5},
@@ -115,10 +115,10 @@ Sets multiple configuration values based on a given schema and version. It allow
 }
 ```
 
-- `appName`: The name of the application.
-- `moduleName`: The name of the module within the application.
-- `versionNumber`: The version number of the schema.
-- `configName`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
+- `app`: The name of the application.
+- `module`: The name of the module within the application.
+- `ver`: The version number of the schema.
+- `config`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
 - `values`: object, required. Key-value pairs of configuration parameters and their values. These parameters must be present in the schema and the value type must match as per the schema specification. 
 
 ## Response
@@ -146,7 +146,7 @@ This web service will expect appName, moduleName and versionNumber in the query 
 Example:
 
 ```
-GET /configlist?appName=FinanceApp&moduleName=PaymentGateway&versionNumber=2
+GET /configlist?app=FinanceApp&module=PaymentGateway&ver=2
 ```
 
 ## Processing
@@ -163,17 +163,17 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 {
     "configurations": [
         {
-            "appName": "FinanceApp",
-            "moduleName": "PaymentGateway",
-            "versionNumber": 2,
-            "configName": "ProdConfig",
+            "app": "FinanceApp",
+            "module": "PaymentGateway",
+            "ver": 2,
+            "config": "ProdConfig",
             "description": "Configuration for production environment for version 2 of the PaymentGateway module in FinanceApp.",
         },
         {
-            "appName": "FinanceApp",
-            "moduleName": "PaymentGateway",
-            "versionNumber": 2,
-            "configName": "TestConfig",
+            "app": "FinanceApp",
+            "module": "PaymentGateway",
+            "ver": 2,
+            "config": "TestConfig",
             "description": "Configuration for test environment for version 1 of the FinanceApp module in TestConfig.",
         },
     ]
@@ -198,14 +198,14 @@ GET /configget
 ```
 
 **Query Parameters:**
-- `appName`: The name of the application.
-- `moduleName`: The name of the module within the application.
-- `versionNumber`: The version number of the schema.
-- `configName`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
+- `app`: The name of the application.
+- `module`: The name of the module within the application.
+- `version`: The version number of the schema.
+- `config`: The name of the specific configuration instance (e.g., `UAT`, `Europe`).
 
 
 ```
-GET /configget?appName=FinanceApp&moduleName=PaymentGateway&versionNumber=2&configName=ProdConfig
+GET /configget?app=FinanceApp&module=PaymentGateway&ver=2&config=ProdConfig
 ```
 
 ## Processing
@@ -229,10 +229,10 @@ If any of the checks or retrieval steps fail, return an appropriate error code a
 ## Response
 ```json
 {
-    "appName": "FinanceApp",
-    "moduleName": "PaymentGateway",
-    "versionNumber": 2,
-    "configName": "ProdConfig",
+    "app": "FinanceApp",
+    "module": "PaymentGateway",
+    "ver": 2,
+    "config": "ProdConfig",
     "description": "Configuration for prod config for version 2 of the PaymentGateway module in FinanceApp.",
     "values": [
         {
