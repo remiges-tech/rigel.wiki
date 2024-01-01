@@ -22,11 +22,25 @@ Example:
   "module": "PaymentGateway",
   "version": 2,
   "fields": [
-    {"name": "transactionTimeout", "type": "int"},
-    {"name": "defaultCurrency", "type": "string"},
+    {
+      "name": "transactionTimeout",
+      "type": "int",
+      "constraints": {
+        "min": 1,
+        "max": 60
+      }
+    },
+    {
+      "name": "defaultCurrency",
+      "type": "string",
+      "constraints": {
+        "enum": ["USD", "EUR", "JPY"]
+      }
+    }
   ],
   "description": "Configuration for the Payment Gateway module of FinanceApp"
 }
+
 
 ```
 * `app`: A top-level identifier for an application. Each app can contain multiple modules.
@@ -36,6 +50,8 @@ Example:
 * `version`: Each module within an app will have its versioning, to track changes and updates specific to the schema (app+module combination). It is an integer.
 
 * `fields`: An array of `field` objects. Each Field represents a specific configuration parameter, defined by its name and type. For example, a web server schema might include fields for host, port, logLevel, etc. The type of these fields can vary, including data types like string, int, bool, etc. Currently, only these three are supported.
+
+* `constraints`: constraints provide a means to specify validation rules or restrictions on the values that fields in the schema can accept. Currently, Rigel supports `min`, `max` and `enum` constraints.  
 
 * `description`: A string providing a brief explanation of what the schema is for. This is useful for documentation and clarity purposes, helping developers and users understand the purpose and context of the schema.
 
