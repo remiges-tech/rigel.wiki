@@ -88,12 +88,19 @@ The response will be a JSON object representing the schema's structure, includin
     {
       "name": "transactionTimeout",
       "type": "int",
-      "description": "Defines the maximum duration (in seconds) a transaction should take before timing out."
+      "description": "Defines the maximum duration (in seconds) a transaction should take before timing out.",
+      "constraints": {
+        "min": 1, 
+        "max": 60
+      }
     },
     {
       "name": "currencyType",
       "type": "string",
-      "description": "Specifies the type of currency used for transactions, e.g., USD, EUR."
+      "description": "Specifies the type of currency used for transactions, e.g., USD, EUR.",
+      "constraints": {
+        "enum": ["USD", "INR", "SGD"]
+      }
     }
   ],
   "description": "Configuration schema of the PaymentGateway module in FinanceApp."
