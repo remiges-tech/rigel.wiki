@@ -27,20 +27,24 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
     {
       "app": "FinanceApp",
       "module": "PaymentGateway",
-      "ver": 2
+      "ver": 2,
+      "description": "Configuration schema of the PaymentGateway module in FinanceApp."
     },
     {
       "app": "FinanceApp",
       "module": "AccountingModule",
-      "ver": 3
+      "ver": 3,
+      "description": "Configuration schema of the AccountingModule in FinanceApp."
     },
     {
       "app": "SocialApp",
       "module": "UserProfile",
-      "ver": 1
+      "ver": 1,
+      "description": "Configuration schema of the UserProfile module in SocialApp."
     }
   ]
 }
+
 ```
 If there are no schemas present an empty array will be sent. 
 
@@ -81,11 +85,20 @@ The response will be a JSON object representing the schema's structure, includin
   "module": "PaymentGateway",
   "ver": 2,
   "fields": [
-    {"name": "transactionTimeout", "type": "int"},
-    {"name": "currencyType", "type": "string"},
+    {
+      "name": "transactionTimeout",
+      "type": "int",
+      "description": "Defines the maximum duration (in seconds) a transaction should take before timing out."
+    },
+    {
+      "name": "currencyType",
+      "type": "string",
+      "description": "Specifies the type of currency used for transactions, e.g., USD, EUR."
+    }
   ],
-  "description": "Configuration schema for version 2 of the PaymentGateway module in FinanceApp."
+  "description": "Configuration schema of the PaymentGateway module in FinanceApp."
 }
+
 
 ```
 ## Errors
@@ -107,7 +120,7 @@ Sets multiple configuration values based on a given schema and version. It allow
     "module": "PaymentGateway",
     "ver": 2,
     "config": "ProdConfig",
-    "description": "Configuration schema for version 2 of the PaymentGateway module in FinanceApp.",
+    "description": "Configuration schema of the PaymentGateway module in FinanceApp.",
     "values": [
       {"name": "transactionTimeout", "value": 5},
       {"name": "currencyType", "value": "USD"},
@@ -167,14 +180,14 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
             "module": "PaymentGateway",
             "ver": 2,
             "config": "ProdConfig",
-            "description": "Configuration for production environment for version 2 of the PaymentGateway module in FinanceApp.",
+            "description": "Configuration for production environment of the PaymentGateway module in FinanceApp.",
         },
         {
             "app": "FinanceApp",
             "module": "PaymentGateway",
             "ver": 2,
             "config": "TestConfig",
-            "description": "Configuration for test environment for version 1 of the FinanceApp module in TestConfig.",
+            "description": "Configuration for test environment of the FinanceApp module in TestConfig.",
         },
     ]
 }
@@ -233,7 +246,7 @@ If any of the checks or retrieval steps fail, return an appropriate error code a
     "module": "PaymentGateway",
     "ver": 2,
     "config": "ProdConfig",
-    "description": "Configuration for prod config for version 2 of the PaymentGateway module in FinanceApp.",
+    "description": "Configuration for prod config of the PaymentGateway module in FinanceApp.",
     "values": [
         {
             "name": "transactionTimeout",
