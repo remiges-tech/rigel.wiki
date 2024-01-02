@@ -123,7 +123,7 @@ Sets multiple configuration values based on a given schema and version. It allow
 
 ```json
 {
-    "appN": "FinanceApp",
+    "app": "FinanceApp",
     "module": "PaymentGateway",
     "ver": 2,
     "config": "ProdConfig",
