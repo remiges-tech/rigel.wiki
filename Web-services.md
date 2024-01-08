@@ -95,6 +95,15 @@ The response will be a JSON object representing the schema's structure, includin
       }
     },
     {
+      "name": "SessionTimeOut",
+      "type": "float",
+      "description": "Maximum time taken (in seconds) for session time out in floating-point number.",
+      "constraints": {
+        "min": 1.5,
+        "max": 59.5
+      }
+    },
+    {
       "name": "currencyType",
       "type": "string",
       "description": "Specifies the type of currency used for transactions, e.g., USD, EUR.",
