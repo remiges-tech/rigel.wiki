@@ -88,27 +88,3 @@ Each value will be a JSON block of the following structure
 }
 ```
 The system will receive, say, a `config_set()` request which will only specify the data to be put in the `"val"` attribute. The system will increment the previous version and set the `"ver"` to the next value, and will set `"when"` from the current system time.
-
-## Web service calls
-
-### `schema_load()`
-
-### `schema_get()`
-
-Gets me exactly the JSON which I can send back in a `schema_load()` call
-
-### `config_set()`
-
-Takes a schema name and version number, and sets the value of one configuration parameter. This call will check against the schema to ensure that the parameter name is present and the type of the value matches what the schema says.
-
-### `config_setall()`
-
-Takes a schema name and version number, and sets a whole set of config parameters and their values from a single JSON object. This is a useful call for initialising a namespace of config parameters for a new version of a schema, typically when deploying a new release of the application with its own set of config parameters.
-
-### `config_get()`
-
-Takes a schema name, version number, and parameter name and gets the value of one parameter, indicates error if no value has been set for that parameter or if that parameter is not part of the schema. These two conditions will return different errors.
-
-### `config_getall()`
-
-Takes a schema name and version number, and gets all the parameters and their values in the exact JSON format needed for a `config_setall()` call.
