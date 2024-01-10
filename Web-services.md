@@ -122,6 +122,47 @@ The response will be a JSON object representing the schema's structure, includin
 - `SCHEMA_NOT_FOUND`: The specified schema does not exist.
 
 
+# /configset
+
+Sets a single configuration parameter value for a given schema and configuration instance.
+
+## Request
+
+```json
+{
+    "app": "FinanceApp",
+    "module": "PaymentGateway",
+    "ver": 2,
+    "config": "ProdConfig",
+    "key": "transactionTimeout",
+    "value": 30
+}
+```
+
+- `name`: string, required. The name of the configuration parameter to set.
+- `value`: varies, required. The new value for the configuration parameter. The type and constraints of this value must align with the schema definition.
+
+## Processing
+
+Upon receiving a POST request to this endpoint, the Rigel service performs the following steps:
+
+- Ensure that all required parameters are provided and valid.
+- Check that the specified schema (app, module, ver) and configuration exists.
+- Verify that the name and value are compatible with the schema definition.
+- If all checks pass, update the specified configuration parameter in the etcd store.
+
+## Response
+
+The response will be an empty response in the standard response format. 
+
+## Errors
+
+SCHEMA_NOT_FOUND: The specified schema does not exist.
+CONFIG_NOT_FOUND: The specified configuration instance does not exist.
+INVALID_PARAMETER_NAME: The specified parameter name does not match the schema.
+INVALID_VALUE_TYPE: The type of the provided value does not match the expected type in the schema.
+VALUE_OUT_OF_RANGE: The provided value violates defined constraints in the schema (if any).
+
 # /configupdate
 
 Sets multiple configuration values based on a given schema and version. It allows for different configuration instances (`configName`) for a specific schema (`appName` and `moduleName` combination).
