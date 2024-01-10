@@ -119,7 +119,7 @@ The response will be a JSON object representing the schema's structure, includin
 ```
 ## Errors
 
-- `SCHEMA_NOT_FOUND`: The specified schema does not exist.
+- `schema_not_found`: The specified schema does not exist.
 
 
 # /configset
@@ -157,11 +157,11 @@ The response will be an empty response in the standard response format.
 
 ## Errors
 
-SCHEMA_NOT_FOUND: The specified schema does not exist.
-CONFIG_NOT_FOUND: The specified configuration instance does not exist.
-INVALID_PARAMETER_NAME: The specified parameter name does not match the schema.
-INVALID_VALUE_TYPE: The type of the provided value does not match the expected type in the schema.
-VALUE_OUT_OF_RANGE: The provided value violates defined constraints in the schema (if any).
+schema_not_found: The specified schema does not exist.
+config_not_found: The specified configuration instance does not exist.
+invalid_key: The specified parameter name does not match the schema.
+invalid_val: The type of the provided value does not match the expected type in the schema.
+out_of_range: The provided value violates defined constraints in the schema (if any). Corresponding field name would be set in error message. 
 
 # /configupdate
 
@@ -198,9 +198,9 @@ The response will be an empty response in the standard response format.
 
 ## Errors
 
-- `SCHEMA_NOT_FOUND`: Schema with the specified name and version does not exist.
-- `INVALID_PARAMETER_NAME`: One or more parameter names do not match the schema. `vals` will contain the name of the invalid parameter
-- `INVALID_VALUE`: One or more values do not match the type defined in the schema. `vals` will contain the name of the failed param and value. 
+- `schema_not_found`: Schema with the specified name and version does not exist.
+- `invalid_key`: One or more parameter names do not match the schema. `vals` will contain the name of the invalid parameter
+- `invalid_val`: One or more values do not match the type defined in the schema. `vals` will contain the name of the failed param and value. 
 
 # /configlist
 
@@ -252,9 +252,9 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
 
 ## Errors
 
-- `APP_NOT_FOUND`: The specified application does not exist.
-- `MODULE_NOT_FOUND`: The specified module does not exist within the application.
-- `VERSION_NOT_FOUND`: The specified version of the module does not exist.
+- `app_not_found`: The specified application does not exist.
+- `module_not_found`: The specified module does not exist within the application.
+- `ver_not_found`: The specified version of the module does not exist.
 
 # /configget
 
@@ -319,7 +319,7 @@ If any of the checks or retrieval steps fail, return an appropriate error code a
 
 ## Errors
 
-- `APP_NOT_FOUND`: The specified application does not exist.
-- `MODULE_NOT_FOUND`: The specified module does not exist within the application.
-- `VERSION_NOT_FOUND`: The specified version of the module does not exist.
-- `CONFIG_NOT_FOUND`: The specified configuration instance does not exist.
+- `app_not_found`: The specified application does not exist.
+- `module_not_found`: The specified module does not exist within the application.
+- `ver_not_found`: The specified version of the module does not exist.
+- `config_not_found`: The specified configuration instance does not exist.
