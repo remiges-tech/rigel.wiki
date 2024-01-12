@@ -95,7 +95,7 @@ The response will be a JSON object representing the schema's structure, includin
       }
     },
     {
-      "name": "SessionTimeOut",
+      "name": "SessionTimeout",
       "type": "float",
       "description": "Maximum time taken (in seconds) for session time out in floating-point number.",
       "constraints": {
@@ -180,6 +180,7 @@ Sets multiple configuration values based on a given schema and version. It allow
     "description": "Configuration schema of the PaymentGateway module in FinanceApp.",
     "values": [
       {"name": "transactionTimeout", "value": 5},
+      {"name": "sessionTimeout", "value": 5.51},
       {"name": "currencyType", "value": "USD"},
     ]
 }
