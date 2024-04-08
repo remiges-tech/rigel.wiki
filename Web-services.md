@@ -238,14 +238,12 @@ Upon receiving a `GET` request to this endpoint, the Rigel service performs the 
             "module": "PaymentGateway",
             "ver": 2,
             "config": "ProdConfig",
-            "description": "Configuration for production environment of the PaymentGateway module in FinanceApp.",
         },
         {
             "app": "FinanceApp",
             "module": "PaymentGateway",
             "ver": 2,
             "config": "TestConfig",
-            "description": "Configuration for test environment of the FinanceApp module in TestConfig.",
         },
     ]
 }
