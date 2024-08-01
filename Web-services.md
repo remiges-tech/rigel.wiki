@@ -163,6 +163,50 @@ invalid_key: The specified parameter name does not match the schema.
 invalid_val: The type of the provided value does not match the expected type in the schema.
 out_of_range: The provided value violates defined constraints in the schema (if any). Corresponding field name would be set in error message. 
 
+# /confighist
+
+Gets the change data for a single configuration parameter value for a given schema and configuration instance.
+
+## Request
+
+```json
+{
+    "app": "FinanceApp",
+    "module": "PaymentGateway",
+    "ver": 2,
+    "config": "ProdConfig",
+    "key": "transactionTimeout"
+}
+```
+
+where all the parameters specify one configuration parameters whose change-data is to be fetched.
+
+## Processing
+
+Upon receiving a GET request to this endpoint, the Rigel service performs the following steps:
+
+- Ensure that all required parameters are provided and valid.
+- Check that the specified schema (app, module, ver) and configuration exists.
+- Verify that the name is present in the schema
+- If all checks pass, pull out the change-data for the parameter from the `.../[VersionNumber]/hist/` tree of keys. (Actual values are stored under `.../[VersionNumber]/config/` tree.)
+
+## Response
+
+The response will be a JSON array of the following form
+
+``` json
+
+```
+
+## Errors
+
+schema_not_found: The specified schema does not exist.
+config_not_found: The specified configuration instance does not exist.
+invalid_key: The specified parameter name does not match the schema.
+invalid_val: The type of the provided value does not match the expected type in the schema.
+out_of_range: The provided value violates defined constraints in the schema (if any). Corresponding field name would be set in error message. 
+
+
 # /configupdate
 
 Sets multiple configuration values based on a given schema and version. It allows for different configuration instances (`configName`) for a specific schema (`appName` and `moduleName` combination).
