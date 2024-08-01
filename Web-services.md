@@ -195,16 +195,42 @@ Upon receiving a GET request to this endpoint, the Rigel service performs the fo
 The response will be a JSON array of the following form
 
 ``` json
-
+{
+    "app": "FinanceApp",
+    "module": "PaymentGateway",
+    "ver": 2,
+    "config": "ProdConfig",
+    "name": "transactionTimeout",
+    "value": 30",
+    "description": "Change-data history for FinanceApp/PaymentGateway/2/ProdConfig/transactionTimeout",
+    "hist": [{
+        "who": "tabby.jones@somedom.net",
+        "when": "2023-04-09T04:09:05Z",
+        "val": "25"
+    },{
+        "who": "timmy.jones@somedom.net",
+        "when": "2023-05-10T03:23:45Z",
+        "val": "28"
+    },{
+        "who": "mike.jk@somedom.net",
+        "when": "2024-01-23T10:52:02Z",
+        "val": "30"
+    }]
+}
 ```
+where
+* the `hist` array will have at least one element, because the original value of the parameter will have resulted in one entry
+* the `val` elements will always be of type string, because Rigel internally stores all values as strings
+* the value in the field `value` will always match the value of the `val` field of the last element
+* the entries in the array will be sorted in ascending order of time, where the most recent entry will be the last element
+* the `who` fields in `hist` will have the username string as obtained from the JWT used to authenticate access to Rigel when the value was updated, or `SYSTEM` if the value was set from the command-line tool (initial load).
+* the `when` fields in `hist` will have timestamps in UTC
 
 ## Errors
 
-schema_not_found: The specified schema does not exist.
-config_not_found: The specified configuration instance does not exist.
-invalid_key: The specified parameter name does not match the schema.
-invalid_val: The type of the provided value does not match the expected type in the schema.
-out_of_range: The provided value violates defined constraints in the schema (if any). Corresponding field name would be set in error message. 
+* schema_not_found: The specified schema does not exist.
+* config_not_found: The specified configuration instance does not exist.
+* missing: The parameter name given in the request does not exist under this combination of `(app,module,version,config)`
 
 
 # /configupdate
