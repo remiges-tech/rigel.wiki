@@ -179,11 +179,11 @@ Gets the change data for a single configuration parameter value for a given sche
 }
 ```
 
-where all the parameters specify one configuration parameters whose change-data is to be fetched.
+where all the parameters specify one configuration parameter whose change-data is to be fetched.
 
 ## Processing
 
-Upon receiving a GET request to this endpoint, the Rigel service performs the following steps:
+Upon receiving a POST request to this endpoint, the Rigel service performs the following steps:
 
 - Ensure that all required parameters are provided and valid.
 - Check that the specified schema (app, module, ver) and configuration exists.
