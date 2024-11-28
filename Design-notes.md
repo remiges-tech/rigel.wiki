@@ -18,9 +18,6 @@ Example:
 
 ```
 {
-  "app": "FinanceApp",
-  "module": "PaymentGateway",
-  "version": 2,
   "fields": [
     {
       "name": "transactionTimeout",
@@ -43,11 +40,7 @@ Example:
 
 
 ```
-* `app`: A top-level identifier for an application. Each app can contain multiple modules.
 
-* `module`: A subdivision within an app, representing a specific functional unit or component of the application.
-
-* `version`: Each module within an app will have its versioning, to track changes and updates specific to the schema (app+module combination). It is an integer.
 
 * `fields`: An array of `field` objects. Each Field represents a specific configuration parameter, defined by its name and type. For example, a web server schema might include fields for host, port, logLevel, etc. The type of these fields can vary, including data types like string, int, bool, etc. Currently, only these three are supported.
 
